@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Studio — YouTube, TikTok & Instagram İndirici</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body data-platform="default">
+  <!-- Ambient dynamic background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Social Studio</div>
+          <div class="brand-sub">YT • TikTok • IG</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-tab="downloader">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>İndirici</span>
+        </button>
+        <button class="nav-item" data-tab="batch">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>Toplu İndirme</span>
+        </button>
+        <button class="nav-item" data-tab="queue">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+          <span>Kuyruk</span>
+          <span class="nav-badge hidden" id="queueBadge">0</span>
+        </button>
+        <button class="nav-item" data-tab="history">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Geçmiş</span>
+        </button>
+        <button class="nav-item" data-tab="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Ayarlar</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-card">
+          <div class="status-row">
+            <span class="status-label">FFmpeg</span>
+            <span class="pill pill-ok" id="ffmpegStatus">Kontrol...</span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">yt-dlp</span>
+            <span class="mono-dim" id="ytdlpVersion">—</span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">Toplam İndirme</span>
+            <span class="mono-bright" id="totalStats">0</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-full" id="openDownloadsDirBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>İndirme Klasörünü Aç</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- TAB 1: DOWNLOADER -->
+      <section class="tab-panel active" id="tab-downloader">
+        <header class="page-header">
+          <div>
+            <h1>Medya İndirici</h1>
+            <p class="subtitle">YouTube, TikTok ve Instagram bağlantılarından yüksek kaliteli video veya MP3 indirin.</p>
+          </div>
+          <div class="platform-badges">
+            <span class="plat-chip youtube">YouTube</span>
+            <span class="plat-chip tiktok">TikTok</span>
+            <span class="plat-chip instagram">Instagram</span>
+          </div>
+        </header>
+
+        <!-- Hero Input Card -->
+        <div class="glass-card hero-card">
+          <div class="url-bar">
+            <div class="url-input-wrap">
+              <span class="detected-badge hidden" id="detectedPlatformBadge"></span>
+              <input
+                type="text"
+                id="urlInput"
+                placeholder="YouTube, TikTok veya Instagram bağlantısını buraya yapıştırın..."
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button class="icon-btn" id="clearUrlBtn" title="Temizle" style="display:none;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+            <button class="btn btn-secondary" id="pasteBtn" title="Panodan Yapıştır">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Yapıştır</span>
+            </button>
+            <button class="btn btn-secondary" id="analyzeBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>Analiz Et</span>
+            </button>
+            <button class="btn btn-primary" id="downloadBtn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>İndir</span>
+            </button>
+          </div>
+
+          <!-- Format & Quality Controls -->
+          <div class="controls-bar">
+            <div class="mode-switch" role="tablist">
+              <button class="mode-btn active" data-mode="video">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+                <span>Video</span>
+              </button>
+              <button class="mode-btn" data-mode="audio">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                <span>MP3 / Ses</span>
+              </button>
+            </div>
+
+            <!-- Video Options -->
+            <div class="format-group" id="videoOptions">
+              <div class="pill-group" id="videoQualityPills">
+                <button class="choice-pill" data-val="best">En İyi</button>
+                <button class="choice-pill" data-val="2160">4K</button>
+                <button class="choice-pill" data-val="1440">2K</button>
+                <button class="choice-pill active" data-val="1080">1080p</button>
+                <button class="choice-pill" data-val="720">720p</button>
+                <button class="choice-pill" data-val="480">480p</button>
+              </div>
+              <select class="select-compact" id="videoFormatSelect" title="Video Formatı">
+                <option value="mp4">MP4</option>
+                <option value="mkv">MKV</option>
+                <option value="webm">WEBM</option>
+              </select>
+            </div>
+
+            <!-- Audio Options -->
+            <div class="format-group hidden" id="audioOptions">
+              <div class="pill-group" id="audioFormatPills">
+                <button class="choice-pill active" data-val="mp3">MP3</button>
+                <button class="choice-pill" data-val="m4a">M4A</button>
+                <button class="choice-pill" data-val="wav">WAV</button>
+                <button class="choice-pill" data-val="flac">FLAC</button>
+                <button class="choice-pill" data-val="opus">OPUS</button>
+              </div>
+              <select class="select-compact" id="audioQualitySelect" title="Ses Bit Hızı">
+                <option value="320">320 kbps</option>
+                <option value="256">256 kbps</option>
+                <option value="192">192 kbps</option>
+                <option value="128">128 kbps</option>
+              </select>
+            </div>
+
+            <button class="btn-link" id="toggleAdvancedBtn">
+              <span>Gelişmiş Seçenekler</span>
+              <svg class="chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+
+          <!-- Advanced Options Drawer -->
+          <div class="advanced-drawer hidden" id="advancedDrawer">
+            <div class="adv-grid">
+              <div class="adv-box">
+                <div class="adv-title">✂ Zaman Aralığı Kırpma (Klip)</div>
+                <div class="adv-inline">
+                  <input type="text" id="clipStart" placeholder="Başlangıç (00:30)" />
+                  <span class="sep">—</span>
+                  <input type="text" id="clipEnd" placeholder="Bitiş (01:45)" />
+                </div>
+              </div>
+
+              <div class="adv-box">
+                <div class="adv-title">💬 Altyazı Seçenekleri</div>
+                <div class="adv-inline">
+                  <label class="toggle-label">
+                    <input type="checkbox" id="optSubtitles" />
+                    <span>Altyazı İndir</span>
+                  </label>
+                  <input type="text" id="optSubLangs" value="tr,en" placeholder="tr,en" style="width:86px;" />
+                  <label class="toggle-label">
+                    <input type="checkbox" id="optEmbedSubs" />
+                    <span>Göm</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="adv-box">
+                <div class="adv-title">🍪 Tarayıcı Çerezleri (Özel/Yaş Sınırlı)</div>
+                <select id="optCookies" class="select-full">
+                  <option value="none">Kullanma</option>
+                  <option value="chrome">Google Chrome</option>
+                  <option value="edge">Microsoft Edge</option>
+                  <option value="firefox">Mozilla Firefox</option>
+                  <option value="brave">Brave</option>
+                  <option value="opera">Opera</option>
+                </select>
+              </div>
+
+              <div class="adv-box">
+                <div class="adv-title">✨ Akıllı İşleme</div>
+                <div class="adv-checks">
+                  <label class="toggle-label">
+                    <input type="checkbox" id="optEmbedThumb" checked />
+                    <span>Kapak Resmi Göm</span>
+                  </label>
+                  <label class="toggle-label">
+                    <input type="checkbox" id="optEmbedMeta" checked />
+                    <span>Metadata / ID3</span>
+                  </label>
+                  <label class="toggle-label">
+                    <input type="checkbox" id="optSponsorBlock" />
+                    <span>SponsorBlock (YT)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Media Analysis Preview Card -->
+        <div class="glass-card preview-card hidden" id="previewCard"></div>
+
+        <!-- Active Queue Mini View -->
+        <div class="section-block" id="miniQueueSection">
+          <div class="section-header">
+            <h2>Aktif İndirmeler</h2>
+            <button class="btn-link" id="clearFinishedMiniBtn" style="display:none;">Tamamlananları Temizle</button>
+          </div>
+          <div class="task-list" id="miniTaskList">
+            <div class="empty-state-compact">Henüz aktif indirme yok. Yukarıya bir bağlantı yapıştırıp hemen başlayın.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: BATCH DOWNLOAD -->
+      <section class="tab-panel" id="tab-batch">
+        <header class="page-header">
+          <div>
+            <h1>Toplu İndirme</h1>
+            <p class="subtitle">Her satıra bir bağlantı gelecek şekilde birden fazla YouTube, TikTok veya Instagram linkini tek seferde sıraya ekleyin.</p>
+          </div>
+        </header>
+
+        <div class="glass-card batch-card">
+          <textarea
+            id="batchTextarea"
+            rows="9"
+            placeholder="https://www.youtube.com/watch?v=...&#10;https://www.tiktok.com/@kullanici/video/...&#10;https://www.instagram.com/reel/..."
+            spellcheck="false"
+          ></textarea>
+          <div class="batch-footer">
+            <div class="batch-options">
+              <select id="batchMode" class="select-compact">
+                <option value="video">Video (MP4)</option>
+                <option value="audio">Ses (MP3 320kbps)</option>
+              </select>
+              <select id="batchQuality" class="select-compact">
+                <option value="best">En İyi Kalite</option>
+                <option value="1080" selected>1080p</option>
+                <option value="720">720p</option>
+                <option value="480">480p</option>
+              </select>
+              <span class="mono-dim" id="batchCountLabel">0 geçerli bağlantı</span>
+            </div>
+            <div class="batch-actions">
+              <button class="btn btn-secondary" id="batchClearBtn">Temizle</button>
+              <button class="btn btn-primary" id="batchStartBtn">Tümünü Sıraya Ekle</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: QUEUE -->
+      <section class="tab-panel" id="tab-queue">
+        <header class="page-header">
+          <div>
+            <h1>İndirme Kuyruğu</h1>
+            <p class="subtitle">Devam eden, bekleyen ve son tamamlanan tüm işlemlerin canlı durumu.</p>
+          </div>
+          <button class="btn btn-secondary" id="clearFinishedQueueBtn">Tamamlananları Temizle</button>
+        </header>
+        <div class="task-list" id="fullTaskList">
+          <div class="empty-state">Kuyrukta herhangi bir indirme bulunmuyor.</div>
+        </div>
+      </section>
+
+      <!-- TAB 4: HISTORY -->
+      <section class="tab-panel" id="tab-history">
+        <header class="page-header">
+          <div>
+            <h1>İndirme Geçmişi</h1>
+            <p class="subtitle">İndirdiğiniz tüm medya dosyalarını arayın, filtreleyin veya klasörde açın.</p>
+          </div>
+          <button class="btn btn-danger-ghost" id="clearHistoryBtn">Geçmişi Temizle</button>
+        </header>
+
+        <div class="history-toolbar">
+          <input type="text" id="historySearch" class="search-input" placeholder="Başlık, kanal veya URL ara..." />
+          <div class="pill-group" id="historyFilterPills">
+            <button class="choice-pill active" data-val="all">Tümü</button>
+            <button class="choice-pill" data-val="youtube">YouTube</button>
+            <button class="choice-pill" data-val="tiktok">TikTok</button>
+            <button class="choice-pill" data-val="instagram">Instagram</button>
+          </div>
+        </div>
+
+        <div class="history-list" id="historyList">
+          <div class="empty-state">Henüz indirme geçmişi yok.</div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SETTINGS -->
+      <section class="tab-panel" id="tab-settings">
+        <header class="page-header">
+          <div>
+            <h1>Ayarlar</h1>
+            <p class="subtitle">İndirme klasörü, varsayılan formatlar, performans ve gelişmiş bağlantı ayarları.</p>
+          </div>
+          <button class="btn btn-primary" id="saveSettingsBtn">Ayarları Kaydet</button>
+        </header>
+
+        <div class="settings-grid">
+          <div class="glass-card settings-section">
+            <h3>Depolama & Dosya Adı</h3>
+            <div class="form-field">
+              <label>İndirme Klasörü</label>
+              <div class="input-with-btn">
+                <input type="text" id="setDownloadDir" />
+                <button class="btn btn-secondary" id="pickFolderBtn">Klasör Seç</button>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Dosya Adı Şablonu (yt-dlp)</label>
+              <input type="text" id="setFilenameTemplate" placeholder="%(title)s.%(ext)s" />
+              <small>Örnek: <code>%(title)s.%(ext)s</code> veya <code>%(uploader)s - %(title)s.%(ext)s</code></small>
+            </div>
+          </div>
+
+          <div class="glass-card settings-section">
+            <h3>Performans & Varsayılanlar</h3>
+            <div class="form-row">
+              <div class="form-field">
+                <label>Eşzamanlı İndirme Sayısı</label>
+                <select id="setMaxConcurrent">
+                  <option value="1">1 (Sıralı)</option>
+                  <option value="2">2</option>
+                  <option value="3">3 (Önerilen)</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Varsayılan Video Kalitesi</label>
+                <select id="setDefaultVideoQuality">
+                  <option value="best">En İyi</option>
+                  <option value="2160">4K (2160p)</option>
+                  <option value="1440">2K (1440p)</option>
+                  <option value="1080">1080p</option>
+                  <option value="720">720p</option>
+                  <option value="480">480p</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label>Varsayılan Tarayıcı Çerezleri</label>
+                <select id="setCookiesBrowser">
+                  <option value="none">Kullanma</option>
+                  <option value="chrome">Google Chrome</option>
+                  <option value="edge">Microsoft Edge</option>
+                  <option value="firefox">Mozilla Firefox</option>
+                  <option value="brave">Brave</option>
+                  <option value="opera">Opera</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Proxy (İsteğe Bağlı)</label>
+                <input type="text" id="setProxy" placeholder="http://127.0.0.1:8080" />
+              </div>
+            </div>
+            <div class="settings-toggles">
+              <label class="toggle-label"><input type="checkbox" id="setAutoAnalyze" /><span>Bağlantı yapıştırınca otomatik analiz et</span></label>
+              <label class="toggle-label"><input type="checkbox" id="setEmbedThumb" /><span>Varsayılan olarak kapak resmi göm</span></label>
+              <label class="toggle-label"><input type="checkbox" id="setEmbedMeta" /><span>Varsayılan olarak metadata / ID3 göm</span></label>
+              <label class="toggle-label"><input type="checkbox" id="setSponsorBlock" /><span>YouTube SponsorBlock varsayılan aktif</span></label>
+            </div>
+          </div>
+
+          <div class="glass-card settings-section">
+            <h3>Motor & Güncelleme</h3>
+            <p class="subtitle" style="margin-bottom:14px;">YouTube, TikTok ve Instagram sık sık altyapılarını günceller. İndirme hatası alırsanız yt-dlp motorunu tek tıkla güncelleyebilirsiniz.</p>
+            <button class="btn btn-secondary" id="updateYtdlpBtn">yt-dlp Motorunu Güncelle</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
